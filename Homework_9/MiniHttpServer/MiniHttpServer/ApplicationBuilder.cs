@@ -1,0 +1,81 @@
+﻿using MiniHttpServer.Configuration;
+using MiniHttpServer.Framework;
+using MiniHttpServer.Framework.Configuration;
+using MiniHttpServer.Framework.Services;
+using MiniHttpServer.Framework.Storages;
+using MiniHttpServer.HtmlTemplating;
+using MiniHttpServer.HtmlTemplating.Abstractions;
+using MiniHttpServer.ORM;
+using MiniHttpServer.ORM.Abstractions;
+using MiniHttpServer.ORM.Driver;
+using MiniHttpServer.Terminal;
+
+namespace MiniHttpServer;
+
+public class ApplicationBuilder
+{
+    private const string SettingsFilePath = "settings.json";
+
+    private const string DbSectionName = "DatabaseServerSettings";
+    private const string ServerSectionName = "ServerSettings";
+    
+    private async Task<IOrmContext> CreateOrmContext()
+    {
+        var settings = await JsonConfigurationLoader.LoadAsync<DbSettings>
+            // Путь до конфига и название схемы (DatabaseServerSettings)
+            (SettingsFilePath, DbSectionName);
+        
+        var connectionString = settings.ConnectionString;
+
+        IDbDriver driver = new NpgsqlDbDriver(connectionString);
+
+        return new OrmContext(driver);
+    }
+
+    private async Task<AppStorage> CreateServiceStorage()
+    {
+        var context = await CreateOrmContext();
+
+        var storage = new AppStorage();
+
+        IHtmlTemplateRenderer render = new HtmlTemplateRenderer();
+        var resourceService = new ResourceService();
+        storage.Add(render);
+        storage.Add(resourceService);
+        
+        return storage;
+    }
+
+    private async Task<FrameworkBuilder> CreateServerBuilder()
+    {
+        var storage = await CreateServiceStorage();
+
+        return await FrameworkBuilder.CreateBuilder
+            // Путь до конфига и название схемы (Server)
+            (SettingsFilePath, ServerSectionName, storage);
+    }
+    
+    public async Task Build()
+    {
+        var builder = await CreateServerBuilder();
+        var server = builder.Server;
+        
+        TerminalUi.PrintMenu();
+
+        await ListenTerminal(server);
+    }
+
+    private async Task ListenTerminal(HttpServer server)
+    {
+        while (true)
+        {
+            var shouldContinue = await TerminalCommand.CommandProcessing(server);
+
+            if (shouldContinue) continue;
+            
+            await server.StopAsync();
+            return;
+        }
+    }
+}
+
