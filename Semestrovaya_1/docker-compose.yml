@@ -1,0 +1,51 @@
+
+services:
+    server:
+        build:
+            context: .
+            dockerfile: Dockerfile
+
+        stdin_open: true
+        tty: true
+
+        depends_on:
+            database:
+                condition: service_healthy
+
+        ports:
+            - "${SERVER_PORT}:${SERVER_PORT}"
+
+        environment:
+            APP_ENV: Docker
+
+            DB_HOST: database
+            DB_PORT: ${DB_PORT}
+            DB_USERNAME: ${DB_USERNAME}
+            DB_PASSWORD: ${DB_PASSWORD}
+            DB_DATABASE: ${DB_DATABASE}
+
+            SERVER_HOST: ${SERVER_HOST}
+            SERVER_PORT: ${SERVER_PORT}
+            SERVER_PATH: ${SERVER_PATH}
+
+    database:
+        image: postgres:17
+
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+            - ./db:/docker-entrypoint-initdb.d:ro
+
+        environment:
+            POSTGRES_USER: ${DB_USERNAME}
+            POSTGRES_PASSWORD: ${DB_PASSWORD}
+            POSTGRES_DB: ${DB_DATABASE}
+
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 10s
+
+volumes:
+    postgres_data:
