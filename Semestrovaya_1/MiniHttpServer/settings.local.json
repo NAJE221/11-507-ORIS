@@ -7,8 +7,8 @@
   "DatabaseServerSettings": {
     "Host": "localhost",
     "Port": 5432,
-    "Username": "postgres",
-    "Password": "18041804",
-    "DataBase": "hard"
+    "Username": "имя_пользователя",
+    "Password": "ваш_пароль",
+    "DataBase": "название_бд"
   }
 }

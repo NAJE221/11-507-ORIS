@@ -38,16 +38,23 @@
 3) **Заполните его следующими параметрами:**
 ```env
 # Настройки базы данных
+
+# Не менять! 
 DB_HOST=database
+
 DB_PORT=5432
 DB_USERNAME=впишите_имя_пользователя
 DB_PASSWORD=впишите_пароль
 DB_DATABASE=впишите_название_базы_данных
 
 # Настройки сервера
+
+# Не менять!
 SERVER_HOST=*
+
 SERVER_PORT=8080
-SERVER_PATH=впишите_путь
+
+SERVER_PATH=hearthstone
 ```
 
 4) Откройте **терминал** в *корневой директории* проекта и выполните команду:
@@ -56,13 +63,13 @@ SERVER_PATH=впишите_путь
 docker compose up --build -d
 ```
 
-5) Далее введите в **терминале**:
+5) Далее введите в **терминале** **Обязательно!** :
 ```bash
 docker compose attach server
 ```
-*Примечание: У вас будет появится сразу вохможность что то ввести в нее*
+*Примечание: У вас сразу появится сразу возможность что то ввести в нее*
 
-6) Далее введите для запуска:
+1) Далее введите для запуска:
    + **stasrt** / **1** и нажмите ``Enter``
   
 **В консоли должно высветиться**
@@ -103,17 +110,17 @@ docker compose attach server
 
 ```json
 {
-  "DatabaseServerOptions": {
-    "Host": "localhost",
-    "Port": 5432,
-    "Username": "ваше_имя_пользователя",
-    "Password": "ваш_пароль",
-    "DataBase": "hearthstone_db"
-  },
-  "Server": {
+  "ServerSettings": {
     "Host": "127.0.0.1",
     "Port": 8080,
-    "Path": "hearthstone"
+    "Path": "ваш_path"
+  },
+  "DatabaseServerSettings": {
+    "Host": "localhost",
+    "Port": 5432,
+    "Username": "имя_пользователя",
+    "Password": "ваш_пароль",
+    "DataBase": "название_бд"
   }
 }
 ```
