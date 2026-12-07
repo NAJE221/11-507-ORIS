@@ -15,3 +15,7 @@
 `- HomeWork_7 — HttpListener.` `(Unit-tests MiniHttpServer.Framework.UnitTests , MiniHttpServer.HtmlTemplating.UnitTests)`
 
 `- HomeWork_8 — HttpListener.` `(Библиотека MiniHttpServer.ORM)`
+
+`- HomeWork_9 — HttpListener.` `(HTTP Cookie.)`
+
+`- HomeWork_10 — Разработка клиент-серверного приложения с использованием TCP-сокетов.` `Перенос консольного TCP-клиента в .NET MAUI.`
