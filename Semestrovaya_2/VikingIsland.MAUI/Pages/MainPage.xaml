@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="VikingIsland.MAUI.Pages.MainPage"
+    Shell.NavBarIsVisible="False"
+    Shell.BackButtonBehavior="{BackButtonBehavior IsVisible=False}">
+    
+    <Grid>
+        <Image
+            Source="background_menu.jpg"
+            Aspect="AspectFill" />
+
+        <VerticalStackLayout
+            x:Name="LoginLayout"
+            VerticalOptions="Center">
+
+            <Grid HorizontalOptions="Center" VerticalOptions="Center">
+                
+                <Label Text="Остров викингов" FontFamily="VikingCyr" FontSize="40" FontAttributes="Bold"
+                       TextColor="#482B1B" TranslationX="-2.5" TranslationY="-2.5" />
+                <Label Text="Остров викингов" FontFamily="VikingCyr" FontSize="40" FontAttributes="Bold"
+                       TextColor="#482B1B" TranslationX="2.5" TranslationY="-2.5" />
+                <Label Text="Остров викингов" FontFamily="VikingCyr" FontSize="40" FontAttributes="Bold"
+                       TextColor="#482B1B" TranslationX="-2.5" TranslationY="2.5" />
+                <Label Text="Остров викингов" FontFamily="VikingCyr" FontSize="40" FontAttributes="Bold"
+                       TextColor="#482B1B" TranslationX="2.5" TranslationY="2.5" />
+                <Label Text="Остров викингов" FontFamily="VikingCyr" FontSize="40" FontAttributes="Bold"
+                       TextColor="#482B1B" TranslationX="0" TranslationY="-2.5" />
+                <Label Text="Остров викингов" FontFamily="VikingCyr" FontSize="40" FontAttributes="Bold"
+                       TextColor="#482B1B" TranslationX="0" TranslationY="2.5" />
+                <Label Text="Остров викингов" FontFamily="VikingCyr" FontSize="40" FontAttributes="Bold"
+                       TextColor="#482B1B" TranslationX="-2.5" TranslationY="0" />
+                <Label Text="Остров викингов" FontFamily="VikingCyr" FontSize="40" FontAttributes="Bold"
+                       TextColor="#482B1B" TranslationX="2.5" TranslationY="0" />
+
+
+                <Label Text="Остров викингов"
+                       FontFamily="VikingCyr"
+                       FontSize="40"
+                       FontAttributes="Bold"
+                       TextColor="White">
+                    <Label.Shadow>
+                        <Shadow Brush="#1F1005"
+                                Offset="0,4"
+                                Radius="6"
+                                Opacity="0.9" />
+                    </Label.Shadow>
+                </Label>
+            </Grid>
+
+
+
+
+            <Border
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 12">
+
+
+                <Grid
+                    WidthRequest="450"
+                    HeightRequest="140"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Margin="0,30,0,0">
+
+                    <Image
+                        Source="input_name.png"
+                        Aspect="AspectFit"
+                               
+                        />
+
+                    <Entry
+                        x:Name="UserNameEntry"
+                        Placeholder="Кто ты, воин?"
+                        FontFamily="VikingCyr"                        
+                        FontSize="15"
+                        WidthRequest="320"
+                        
+                        MaxLength="18"
+                        Margin="5,40,0,0"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        HorizontalTextAlignment="Start"
+                        VerticalTextAlignment="Center"
+                        BackgroundColor="Transparent"
+                        TextColor="#482B1B"
+                        PlaceholderColor="#8C6D53"/>
+                </Grid>
+
+            </Border>
+
+            <ImageButton
+                Source="login.png"
+                Clicked="ConnectButton_Clicked"
+                
+                HeightRequest="100"
+                Aspect="AspectFit"
+                BackgroundColor="Transparent"
+                BorderWidth="0"
+                Padding="0"
+                VerticalOptions="Start"
+                HorizontalOptions="Center" 
+                Margin="0,-24,0,0"/>
+
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>

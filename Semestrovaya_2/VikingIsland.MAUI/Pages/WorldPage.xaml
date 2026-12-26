@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VikingIsland.MAUI.Pages.WorldPage"
+             Shell.BackButtonBehavior="{BackButtonBehavior IsVisible=False}"
+             Shell.NavBarIsVisible="False">
+    <Grid>
+
+        <Grid HorizontalOptions="Start"
+              VerticalOptions="End"
+              Margin="16,0,0,8"
+              WidthRequest="310"
+              HeightRequest="140"
+              ZIndex="20">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="1.15*" />
+            </Grid.ColumnDefinitions>
+
+            <Image Grid.ColumnSpan="4"
+                   Source="shields_backgraund.png"
+                   Aspect="Fill"
+                   InputTransparent="True" />
+
+            <ImageButton Grid.Column="0"
+                         x:Name="ShieldOccupiedCellButton"
+                         Source="shield_snake_case.png"
+                         WidthRequest="76"
+                         HeightRequest="76"
+                         Margin="15,0,0,0"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center"
+                         BackgroundColor="Transparent"
+                         Clicked="OnOccupiedCellShield_Clicked" />
+
+            <ImageButton Grid.Column="1"
+                         x:Name="ShieldDoubleResourceButton"
+                         Source="shield_double_resource.png"
+                         WidthRequest="76"
+                         HeightRequest="76"
+                         Margin="15,0,0,0"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center"
+                         BackgroundColor="Transparent"
+                         Clicked="OnDoubleResourceShield_Clicked" />
+
+            <ImageButton Grid.Column="2"
+                         x:Name="ShieldDoubleVikingButton"
+                         Source="shield_doable_heroes.png"
+                         WidthRequest="76"
+                         HeightRequest="76"
+                         Margin="15,0,0,0"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center"
+                         BackgroundColor="Transparent"
+                         Clicked="OnDoubleVikingShield_Clicked" />
+        </Grid>
+
+        <HorizontalStackLayout Grid.Row="0"
+                               HorizontalOptions="End"
+                               VerticalOptions="Start"
+                               Margin="0,12,20,0"
+                               Spacing="14"
+                               ZIndex="20">
+            <Label x:Name="TurnLabel"
+                   Text="Ход: ..."
+                   FontFamily="VikingCyr"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#F5E6C8"
+                   VerticalOptions="Center" />
+
+            <Button x:Name="EndTurnButton"
+                    Text="Завершить ход"
+                    FontFamily="VikingCyr"
+                    FontSize="14"
+                    Clicked="EndTurn_Clicked"
+                    BackgroundColor="#6E3B1E"
+                    TextColor="White"
+                    Padding="12,6" />
+        </HorizontalStackLayout>
+
+        <Image Source="backgraund_world.jpeg"
+               Aspect="AspectFill"
+               HorizontalOptions="Fill"
+               VerticalOptions="Fill"
+               InputTransparent="True"
+               ZIndex="-1" />
+
+        <ScrollView x:Name="MapScroll"
+                    Orientation="Horizontal"
+                    HorizontalScrollBarVisibility="Never"
+                    WidthRequest="1280"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center"
+                    Margin="260,5,20,0">
+            <AbsoluteLayout x:Name="Map"
+                            BackgroundColor="Transparent"
+                            Padding="0,0,0,16">
+                <AbsoluteLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="Map_Tapped" />
+                </AbsoluteLayout.GestureRecognizers>
+            </AbsoluteLayout>
+        </ScrollView>
+
+        <Grid x:Name="FjordOverlay"
+              IsVisible="False"
+              BackgroundColor="#B3000000"
+              ZIndex="100">
+
+            <Grid HorizontalOptions="Center"
+                  VerticalOptions="Center"
+                  ColumnDefinitions="Auto,Auto"
+                  ColumnSpacing="24">
+
+                <HorizontalStackLayout x:Name="RulesRow"
+                                       Grid.Column="0"
+                                       Spacing="12"
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="End">
+                    <Image Source="reles_port.png"
+                           WidthRequest="165"
+                           HeightRequest="135"
+                           Aspect="AspectFit" />
+                    <Image Source="rules_altar.png"
+                           WidthRequest="165"
+                           HeightRequest="135"
+                           Aspect="AspectFit" />
+                    <Image Source="rules_yarl_castl.png"
+                           WidthRequest="165"
+                           HeightRequest="135"
+                           Aspect="AspectFit" />
+                </HorizontalStackLayout>
+
+                <AbsoluteLayout x:Name="FjordMap"
+                                Grid.Column="1"
+                                IsVisible="False"
+                                BackgroundColor="Transparent"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center">
+                    <AbsoluteLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="FjordMap_Tapped" />
+                    </AbsoluteLayout.GestureRecognizers>
+                </AbsoluteLayout>
+            </Grid>
+
+            <Label x:Name="FjordPrompt"
+                   Text=""
+                   IsVisible="False"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Start"
+                   Margin="0,25,0,0"
+                   Padding="20,12"
+                   FontFamily="VikingCyr"
+                   TextColor="White"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center"
+                   ZIndex="101" />
+        </Grid>
+
+        <VerticalStackLayout
+            x:Name="PlayersProfiles"
+            Spacing="10"
+            HorizontalOptions="Start"
+            VerticalOptions="Start"
+            Scale="0.90"
+            AnchorX="0"
+            AnchorY="0">
+        </VerticalStackLayout>
+
+
+    </Grid>
+
+</ContentPage>

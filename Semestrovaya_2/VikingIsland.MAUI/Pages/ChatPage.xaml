@@ -1,0 +1,61 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="VikingIsland.MAUI.Pages.ChatPage"
+    Shell.NavBarIsVisible="False"
+    Shell.BackButtonBehavior="{BackButtonBehavior IsVisible=False}">
+
+    <Grid BackgroundColor="#2B1B10">
+
+        <Image Source="table.jpg" Aspect="Fill" />
+
+        <Grid ColumnDefinitions="24*,52*,24*"
+              RowDefinitions="19*,5*,56*,7*,15*">
+
+            <ImageButton 
+             Grid.Column="1"
+             Grid.Row="0"
+             Source="play_button.png"
+             
+             Aspect="AspectFit"
+             VerticalOptions="Center"
+             Clicked="Play_Clicked" 
+             BackgroundColor="Transparent"
+             Scale="0.6"/>
+
+            <CollectionView x:Name="MessagesCollectionView"
+                            Grid.Column="1" Grid.Row="2">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding .}"
+                               TextType="Html"
+                               Padding="8"
+                               FontSize="16"
+                               TextColor="#3B2412" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Grid Grid.Column="1" Grid.Row="3"
+                  ColumnDefinitions="*,Auto"
+                  ColumnSpacing="10">
+
+                <Entry x:Name="MessageEntry"
+                       Placeholder="Введите сообщение"
+                       FontSize="15"
+                       TextColor="#3B2412"
+                       VerticalOptions="Center" />
+
+
+                <ImageButton Grid.Column="1"
+                 Source="send_massage.png"
+                 WidthRequest="56"
+                 HeightRequest="56"
+                 Aspect="AspectFit"
+                 VerticalOptions="Center"
+                 Clicked="SendButton_Clicked" 
+                 BackgroundColor="Transparent"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
