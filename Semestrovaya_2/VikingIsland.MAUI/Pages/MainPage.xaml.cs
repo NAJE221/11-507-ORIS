@@ -41,7 +41,6 @@ public partial class MainPage : ContentPage
                 ResetClient();
                 return;
             }
-
             await Navigation.PushAsync(new ChatPage(_client));
         }
         catch (Exception ex)
